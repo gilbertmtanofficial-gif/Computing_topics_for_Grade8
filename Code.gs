@@ -32,8 +32,8 @@ function doGet() {
 }
 
 function appendResult_(ss, d) {
-  const sh = sheet_(ss, RESULTS, ["Received", "Date (student)", "Student ID", "Name", "Class", "Quiz", "Type", "Score", "Total", "Percent", "Seconds", "Try #", "Left early", "Total hours", "Average %", "Topics passed"]);
-  sh.appendRow([new Date(), d.date ? new Date(d.date) : "", d.studentId, d.name, d.cls, d.title, d.kind, d.score, d.total, d.pct, d.secs, d.attemptNo, d.incomplete ? "yes" : "", d.totalHours, d.averagePct, d.topicsPassed + "/" + d.topicsTotal]);
+  const sh = sheet_(ss, RESULTS, ["Received", "Date (student)", "Student ID", "Name", "Class", "Quiz", "Type", "Score", "Total", "Percent", "Seconds", "Try #", "Left early", "Total hours", "Average %", "Topics passed", "Warnings", "Warning details", "Ended because"]);
+  sh.appendRow([new Date(), d.date ? new Date(d.date) : "", d.studentId, d.name, d.cls, d.title, d.kind, d.score, d.total, d.pct, d.secs, d.attemptNo, d.incomplete ? "yes" : "", d.totalHours, d.averagePct, d.topicsPassed + "/" + d.topicsTotal, d.warnings || 0, d.warningLog || "", d.endReason === "rules" ? "Auto-submitted (rule breaks)" : d.endReason === "time" ? "Time ran out" : d.endReason === "refresh" ? "Page closed/refreshed" : ""]);
 }
 
 function upsertStudent_(ss, d) {
